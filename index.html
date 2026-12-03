@@ -1,0 +1,112 @@
+
+<html>
+    <head>
+        <title> Rating App </title>
+        <style>
+            * {
+                font-size: 40px;
+                text-align: center;
+            }
+            body {
+                background-color: azure;
+            }
+        </style>
+    </head>
+    <body>
+        <h1> Rating App </h1>
+        <form onsubmit="show()">
+            <input type="number"
+                   id="rating"
+                   placeholder="Rating between 1 to 5"
+            />
+            <br/><br/>
+            <input type="submit"
+                   value="M1"
+            />
+            <input type="submit"
+                   value="M2"
+            />
+            <input type="submit"
+                   value="M3"
+            />
+        </form>
+
+        <h2 id="msg"></h2>
+
+        <script>
+            function show()
+            {
+                event.preventDefault();
+
+                let rating = document.getElementById("rating");
+                let msg = document.getElementById("msg");
+                let action = document.activeElement.value;
+
+                if (rating.value === "")
+                {
+                    alert("rating shud not be empty");
+                    rating.focus();
+                    msg.textContent = "";
+                    return;
+                }
+
+                let r = parseInt(rating.value);
+
+                if ( (r < 1) || (r > 5) )
+                {
+                    alert("rating shud be between 1 to 5");
+                    rating.focus();
+                    msg.textContent = "";
+                    return;
+                }
+
+                let ans = "";
+
+                if (action === "M1")
+                {
+                    if ( (r == 5) || (r == 4) )
+                        ans = "Excellent";
+                    else if ( (r == 3) || (r == 2) )
+                        ans = "Ok";
+                    else
+                        ans = "Poor";
+
+                    msg.textContent = "M1 --> " + ans;
+                }
+                else if (action === "M2")
+                {
+                    switch(r)
+                    {
+                        case 5:
+                            ans = "Excellent";
+                            break;
+
+                        case 4:
+                            ans = "Excellent";
+                            break;
+
+                        case 3:
+                            ans = "Ok";
+                            break;
+
+                        case 2:
+                            ans = "Ok";
+                            break;
+
+                        case 1:
+                            ans = "Poor";
+                            break;
+                    }
+
+                    msg.textContent = "M2 --> " + ans;
+                }
+                else if (action === "M3")
+                {
+                    ans = (r === 5) || (r === 4) ? "Excellent": (r === 3) || (r === 2) ? "Ok" : "Poor";
+
+                    msg.textContent = "M3 --> " + ans;
+                }
+            }
+        </script>
+    </body>
+</html>
